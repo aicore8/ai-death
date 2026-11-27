@@ -13,7 +13,7 @@ import { isEms } from "./ems";
 import { settings } from "./panel";
 
 /** The revive fee: a bill from the medic's job to the revived player (paid later, never taken). */
-function billRevive(medic: number, target: number): void {
+export function billRevive(medic: number, target: number): void {
   const amount = settings.value.reviveFee;
   const job = online.dutyJob(medic);
   if (amount <= 0 || !job) return;

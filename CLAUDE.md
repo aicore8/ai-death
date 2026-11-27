@@ -17,7 +17,7 @@ Death and hospitals: a downed character waits for a medic (medikit revive) or, a
 
 - Events: `resource/common/death.ts`. Exports `Revive(source)`, `IsDead(source)`, `Heal(source)` (typed in `@aicore8/shared` `AiDeathServerExports`) (`qbx_medical` `Revive` / `IsDead` too); client event `hospital:client:Revive` from the server revives (QB scripts, admin menus).
 - `HoldRespawn(source, label)` / `ReleaseRespawn(source)` (WHIP's idea): a script keeps a downed player from respawning at a hospital; one hold per script (`GetInvokingResource`), all of a script's holds go when it stops, all of a player's when they get up or leave (`server/holds.ts`). `GetPatientStatus(source)` -> `{ dead, downSeconds, holds }`. Panel `blockRespawnMinEms` (default 0 = off) refuses the hospital respawn while that many medics are free (kora_ambulance).
-- qb-ambulancejob server events (`server/qb.ts`): `hospital:server:RevivePlayer(target)` and `TreatWounds(target)` work for an on-duty medic within 3 m; the client's own `SetDeathStatus` / `SetLaststandStatus` are not taken.
+- qb-ambulancejob server events (`server/qb.ts`): `hospital:server:RevivePlayer(target)` and `TreatWounds(target)` work for an on-duty medic within 3 m who carries a `medikit` (one is used up; a revive is billed like the item's); the client's own `SetDeathStatus` / `SetLaststandStatus` are not taken.
 - `Heal` on a downed player gets the ped up but keeps the down state: callers `Revive` first (`IsDead`).
 
 ## Entry points
