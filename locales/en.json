@@ -3,6 +3,7 @@
   "DEATH_PROMPT_TREAT": "Get treated (${0})",
   "DEATH_TREATED": "You were treated",
   "DEATH_REVIVED_OTHER": "You revived them",
+  "DEATH_ERR_NO_KIT": "You need a medikit",
   "DEATH_ERR_ALIVE": "You are not down",
   "DEATH_ERR_WAIT": "You cannot respawn yet",
   "DEATH_ERR_NO_HOSPITAL": "No hospital is set up",

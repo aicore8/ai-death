@@ -4,12 +4,14 @@ import {
   inventory,
   isNear,
   isOnline,
+  notify,
   onClientEvent,
 } from "@aicore8/lib/server";
 import { oneArg, readId } from "@aicore8/lib/shared";
 import { EVENTS } from "common/death";
 import { downed } from "./downed";
 import { isEms } from "./ems";
+import { Locale } from "common";
 import { billRevive } from "./medikit";
 
 /**
@@ -28,10 +30,16 @@ function medicNear(source: number, target: number): boolean {
   );
 }
 
-/** One medikit from the medic; false when they carry none. */
-const useKit = (source: number): boolean =>
-  inventory.hasItem(source, "medikit") &&
-  inventory.removeItem(source, "medikit", 1);
+/** One medikit (the usable item of `medikit.ts`) from the medic; false, and told, when they carry none. */
+function useKit(source: number): boolean {
+  if (
+    inventory.hasItem(source, "medikit") &&
+    inventory.removeItem(source, "medikit", 1)
+  )
+    return true;
+  notify(source, Locale("DEATH_ERR_NO_KIT"), "error");
+  return false;
+}
 
 onClientEvent(
   "hospital:server:RevivePlayer",
