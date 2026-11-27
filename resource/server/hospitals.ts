@@ -9,6 +9,7 @@ import { EVENTS, type Hospital } from "common/death";
 import { core } from "./core";
 import { downed } from "./downed";
 import { emsAvailable } from "./ems";
+import { respawnHolds } from "./holds";
 import { hospitals, settings } from "./panel";
 
 /** The hospital whose wake-up spot is nearest on the map (height ignored). */
@@ -22,6 +23,11 @@ onClientCallback(
   (source) => {
     if (!downed.isDown(source)) return fail("DEATH_ERR_ALIVE");
     if (!downed.timerDone(source)) return fail("DEATH_ERR_WAIT");
+    // A script holds the player down (WHIP's HoldRespawn idea), or enough medics are on duty to come (kora_ambulance).
+    if (respawnHolds.labels(source).length) return fail("DEATH_ERR_HELD");
+    const minEms = settings.value.blockRespawnMinEms;
+    if (minEms > 0 && emsAvailable() >= minEms)
+      return fail("DEATH_ERR_EMS_ONLINE");
     const hospital = nearestHospital(source);
     if (!hospital) return fail("DEATH_ERR_NO_HOSPITAL");
     const fee = settings.value.respawnFee;

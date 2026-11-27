@@ -6,3 +6,4 @@ import "./distress";
 import "./medikit";
 import "./characters";
 import "./exports";
+import "./qb";

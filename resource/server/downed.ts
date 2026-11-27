@@ -4,6 +4,7 @@ import { DEAD_META, EVENTS, type Hospital } from "common/death";
 import { core } from "./core";
 import { callLeft } from "./distress/cooldown";
 import { emsAvailable } from "./ems";
+import { respawnHolds } from "./holds";
 import { settings } from "./panel";
 
 const deadState = new PlayerState(PLAYER_BAGS.dead, stateBoolean);
@@ -32,6 +33,7 @@ class Downed {
 
   up(source: number, point: Hospital["respawn"] | null): void {
     this.since.delete(source);
+    respawnHolds.clear(source);
     core.SetMeta(source, DEAD_META, false);
     deadState.set(source, false);
     emitNet(EVENTS.revive, source, point);
@@ -45,8 +47,15 @@ class Downed {
     );
   }
 
+  /** Seconds since the player went down, null when up. */
+  downFor(source: number): number | null {
+    const at = this.since.get(source);
+    return at === undefined ? null : Math.floor((Date.now() - at) / 1000);
+  }
+
   drop(source: number): void {
     this.since.delete(source);
+    respawnHolds.clear(source);
   }
 }
 

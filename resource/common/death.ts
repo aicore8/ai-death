@@ -47,6 +47,8 @@ export interface Settings {
   reviveFee: number;
   /** Seconds between two doctor calls of one character. */
   distressCooldown: number;
+  /** Respawning at a hospital is refused while at least this many medics are free (0 = never refused). */
+  blockRespawnMinEms: number;
 }
 
 export interface Hospital {
@@ -74,6 +76,7 @@ export function readSettings(raw: unknown): Settings {
     healthRegen: bool(s.healthRegen, false),
     reviveFee: int(s.reviveFee, 0, 0, 1_000_000),
     distressCooldown: int(s.distressCooldown, 60, 10, 3600),
+    blockRespawnMinEms: int(s.blockRespawnMinEms, 0, 0, 100),
   };
 }
 

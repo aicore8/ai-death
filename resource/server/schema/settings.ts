@@ -24,6 +24,13 @@ export const settingsFile: FileSpec = {
     emsJobs: names,
     treatPrice: money,
     treatMaxEms: { type: "number", min: 0, max: 100, integer: true },
+    blockRespawnMinEms: {
+      type: "number",
+      min: 0,
+      max: 100,
+      integer: true,
+      optional: true,
+    },
     healthRegen: { type: "bool" },
     reviveFee: { ...money, optional: true },
     distressCooldown: {
@@ -118,6 +125,14 @@ export const settingsTab: TabSpec = {
           path: "treatMaxEms",
           label: "ADMIN_F_TREAT_MAX",
           hint: "ADMIN_H_TREAT_MAX",
+          min: 0,
+          max: 100,
+        },
+        {
+          widget: "number",
+          path: "blockRespawnMinEms",
+          label: "ADMIN_F_BLOCK_RESPAWN",
+          hint: "ADMIN_H_BLOCK_RESPAWN",
           min: 0,
           max: 100,
         },
