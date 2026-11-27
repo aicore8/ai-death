@@ -57,6 +57,12 @@
       "minimum": 0,
       "maximum": 100
     },
+    "blockRespawnMinEms": {
+      "description": "No respawn with medics on duty: Respawning at a hospital is refused while at least this many medics are free. 0 never refuses.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
     "healthRegen": {
       "description": "Health refills by itself: GTA slowly gives back health (up to half) when you are not hurt for a while. Off: only healing, medics and items give health.",
       "type": "boolean"
