@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.0](https://github.com/aicore8/ai-death/compare/v0.4.4...v0.5.0) (2026-11-28)
+
+
+### New Features
+
+* respawn holds, no-respawn-with-medics rule, GetPatientStatus and qb-ambulancejob revive events ([275b918](https://github.com/aicore8/ai-death/commit/275b9186a6311c395dc7fa7ced6f85a8c3a2d3b7))
+
+
+### Bug Fixes
+
+* qb-ambulancejob revive and treat use up a medikit, and a revive is billed ([beb9843](https://github.com/aicore8/ai-death/commit/beb98434482edc7b243ed97fe38c505972f9006c))
+* **qb:** tell the medic when the revive or treatment needs a medikit ([34e104f](https://github.com/aicore8/ai-death/commit/34e104f59dd5a63de1cdc69ce0d1483f7269438b))
+
+
+### Miscellaneous Chores
+
+* generated settings schema and defaults for the new fields ([f7041b6](https://github.com/aicore8/ai-death/commit/f7041b6725b0c399727ae36036747e5e9dff0eb6))
+
 ## [0.4.4](https://github.com/aicore8/ai-death/compare/v0.4.3...v0.4.4) (2026-11-18)
 
 
