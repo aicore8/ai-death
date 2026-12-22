@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.1](https://github.com/aicore8/ai-death/compare/v0.5.0...v0.5.1) (2026-12-22)
+
+
+### Performance
+
+* **ui:** ship the variable Inter and Unbounded fonts, 11 font files instead of 64 ([c5db075](https://github.com/aicore8/ai-death/commit/c5db07516f8ff412888940d9c7c73a96cd4ebafc))
+
+
+### Documentation
+
+* menus, prompts and progress come from ai-lib ([4567cd3](https://github.com/aicore8/ai-death/commit/4567cd315734fcebd1524b9b4026b05c502e4cb1))
+* **rules:** match the note to the current code ([f371039](https://github.com/aicore8/ai-death/commit/f37103907bbc4b0d1ba47de39ff2e6af756f0489))
+* shorten the death animation note ([49d242e](https://github.com/aicore8/ai-death/commit/49d242edf0c6a6028d382bdf725d67de559fb902))
+
 ## [0.5.0](https://github.com/aicore8/ai-death/compare/v0.4.4...v0.5.0) (2026-11-28)
 
 
